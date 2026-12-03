@@ -493,6 +493,11 @@ BEGIN
   },
   "properties": {
     "project": { "type": "string", "title": "Project", "description": "Project name", "minLength": 1 },
+    "title": {
+      "type": "string",
+      "title": "Title",
+      "description": "The name of the project(s) principally responsible for originating this data. Multiple projects can be separated by commas, as described under Attribute Content Guidelines. Examples: ''PATMOS-X'', ''Extended Continental Shelf Project''."
+    },
     "summary": {
       "type": "string",
       "title": "Summary",
@@ -568,7 +573,10 @@ BEGIN
         "properties": {
           "date":{
             "type":"string",
-            "format": "date",
+            "anyOf": [
+              { "format": "date-time" },
+              { "format": "date" }
+            ],
             "title":"Date that change occurred"
           },
           "name":{
@@ -587,7 +595,7 @@ BEGIN
       }
     }
   },
-  "required": ["project", "dataSubmitter"]
+  "required": ["project"]
 }
 '::jsonb;
 END;
@@ -728,13 +736,27 @@ BEGIN
     "averageFileLengthMinutes": { "type": "number", "title": "Average File Length (minutes)", "description": "Approximate average audio-file length used for aggregation", "minimum": 0 },
     "deploymentTitle": { "type": "string", "title": "Deployment Title", "description": "Title used in the dataset-level metadata record" },
     "deploymentDescription": { "type": "string", "title": "Deployment Description", "description": "Description of the data and its purpose" },
-    "deploymentId": { "type": "string", "title": "Deployment ID", "description": "Deployment identifier at a site with multiple deployments" },
+    "deploymentId": { "type": ["string","number"], "title": "Deployment ID", "description": "Deployment identifier at a site with multiple deployments" },
     "alternateDeploymentName": { "type": "string", "title": "Alternate Deployment Name", "description": "Alternate deployment label" },
     "instrument": { "type": "string", "title": "Instrument", "description": "Passive acoustic recorder used to collect data", "minLength": 1 },
-    "instrumentId": { "type": "string", "title": "Instrument ID", "description": "Unique instrument identifier" },
+    "instrumentId": { "type": ["string","number"], "title": "Instrument ID", "description": "Unique instrument identifier" },
     "sensitivityFlatValue": { "type": "number", "title": "Sensitivity Flat Value", "description": "Frequency-independent calibration sensitivity value" },
-    "preDeploymentCalibrationDate": { "type": "string", "format": "date", "title": "Pre-Deployment Calibration Date" },
-    "postDeploymentCalibrationDate": { "type": "string", "format": "date", "title": "Post-Deployment Calibration Date" },
+    "preDeploymentCalibrationDate": { 
+      "type": "string", 
+      "anyOf": [
+        { "format": "date-time" },
+        { "format": "date" }
+      ],
+      "title": "Pre-Deployment Calibration Date" 
+      },
+    "postDeploymentCalibrationDate": { 
+      "type": "string", 
+      "anyOf": [
+        { "format": "date-time" },
+        { "format": "date" }
+      ],
+      "title": "Post-Deployment Calibration Date" 
+    },
     "calibrationState": {
       "type": "string",
       "title": "Calibration State",
@@ -821,7 +843,7 @@ BEGIN
     }
 
   },
-  "required": ["dataCollectionName", "averageFileLengthMinutes", "deploymentTitle", "deploymentDescription", "instrument", "sourceURI", "calibrationState", "sensitivityFlatValue"]
+  "required": ["averageFileLengthMinutes", "deploymentTitle", "instrument", "sourceURI", "calibrationState", "sensitivityFlatValue"]
 }
 '::jsonb;
 END;
@@ -844,6 +866,9 @@ BEGIN
           },
          {
             "prop": "project"
+          },
+          {
+            "prop": "title"
           },
           {
             "prop":"summary",
