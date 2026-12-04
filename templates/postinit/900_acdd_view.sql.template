@@ -19,6 +19,9 @@ CREATE VIEW ${ADDB_SCHEMA}.document_acdd_vw AS (
     --     d.type = 'water_level'
 );
 
+ALTER VIEW ${ADDB_SCHEMA}.document_acdd_vw
+  SET (security_invoker = true);
+
 DROP VIEW IF EXISTS ${ADDB_SCHEMA}.document_acdd_verbose_vw CASCADE;
 
 CREATE VIEW ${ADDB_SCHEMA}.document_acdd_verbose_vw AS
@@ -374,3 +377,6 @@ FROM
             variable.variable_name IS NOT NULL
             AND variable.variable_name <> ''
     ) variable_metadata ON TRUE;
+
+ALTER VIEW ${ADDB_SCHEMA}.document_acdd_verbose_vw
+  SET (security_invoker = true);
