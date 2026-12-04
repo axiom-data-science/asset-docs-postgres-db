@@ -70,19 +70,24 @@ BEGIN
           "type": "string",
           "title": "Creator sector",
           "description": "The sector of the organization that collected the data. If you are submitting for an IOOS Regional Association (RA), select ''ioos_ra''",
-          "enum": [
-            "ioos_ra",
-            "citizen",
-            "municipal government",
-            "academic",
-            "industry",
-            "gov_federal",
-            "gov_state",
-            "nonprofit",
-            "tribal",
-            "community",
-            "international",
-            "other"
+          "anyOf": [
+            {
+              "enum": [
+                "ioos_ra",
+                "citizen",
+                "municipal government",
+                "academic",
+                "industry",
+                "gov_federal",
+                "gov_state",
+                "nonprofit",
+                "tribal",
+                "community",
+                "international",
+                "other"
+              ]
+            },
+            { "type": "string" }
           ]
         },
         "state": {
@@ -203,11 +208,16 @@ BEGIN
       "type": "string",
       "title": "Horizontal reference system ",
       "description": "Horizontal datum for the lat/lon (eg: NAD83) / projection",
-      "enum": [
-        "NAD83 (2011)",
-        "WGS84 (G2139)",
-        "ITRF2014",
-        "Other"
+      "anyOf": [
+        {
+          "enum": [
+            "NAD83 (2011)",
+            "WGS84 (G2139)",
+            "ITRF2014",
+            "Other"
+          ]
+        },
+        { "type": "string" }
       ]
     },
     "wmo_platform_code": {
@@ -218,12 +228,9 @@ BEGIN
     "water-body-setting": {
       "type": "string",
       "title": "Water body setting",
-      "enum": [
-        "Inlet",
-        "River",
-        "Ocean coastline",
-        "Lake",
-        "Other"
+      "anyOf": [
+        { "enum": ["Inlet", "River", "Ocean coastline", "Lake", "Other"] },
+        { "type": "string" }
       ]
     },
     "approximate-position": {
@@ -268,14 +275,19 @@ BEGIN
       "type": "string",
       "title": "Tidal datum computation method",
       "description": "The [NOAA CO-OPS Tidal Datum Calculator](https://access.co-ops.nos.noaa.gov/datumcalc/) includes links to resources, including a [user guide](https://access.co-ops.nos.noaa.gov/datumcalc/docs/UserGuide.pdf).",
-      "enum": [
-        "VDatum",
-        "WALI",
-        "CO-OPS Tidal Datum Analysis Calculator",
-        "Tidelab",
-        "Manual",
-        "JOA Calculator",
-        "Other"
+      "anyOf": [
+        {
+          "enum": [
+            "VDatum",
+            "WALI",
+            "CO-OPS Tidal Datum Analysis Calculator",
+            "Tidelab",
+            "Manual",
+            "JOA Calculator",
+            "Other"
+          ]
+        },
+        { "type": "string" }
       ]
     },
     "computation-period": {
@@ -418,10 +430,10 @@ BEGIN
       "description": "Low water datum (Great Lakes)"
     },
     "is-colocation": {
-      "type": "string",
-      "title": "Is this a colocation? (yes/no)"
+      "type": "boolean",
+      "title": "Is this a colocation?"
     },
-    "additional-colocation-information[]": {
+    "additional-colocation-information": {
       "type": "string",
       "title": "Additional information",
       "description": "Add link to colocated dataset (ERDDAP link, portal link, if available)"
@@ -478,15 +490,20 @@ BEGIN
     "api-provider": {
       "type": "string",
       "title": "API provider",
-      "enum": [
-        "Honohu",
-        "Greenstream",
-        "JOA Web Service",
-        "JOA ERDDAP",
-        "FAU/Sensestream",
-        "Stilltek",
-        "COMPS",
-        "Other provider"
+      "anyOf": [
+        {
+          "enum": [
+            "Honohu",
+            "Greenstream",
+            "JOA Web Service",
+            "JOA ERDDAP",
+            "FAU/Sensestream",
+            "Stilltek",
+            "COMPS",
+            "Other provider"
+          ]
+        },
+        { "type": "string" }
       ]
     },
     "api-external-identifier": {
@@ -514,28 +531,38 @@ BEGIN
             "type": "string",
             "title": "Instrument Technology",
             "description": "Instrument is the large physical instrument that may house individual or smaller components, aka sensors.",
-            "enum": [
-              "Microwave radar",
-              "Radar",
-              "Vented pressure",
-              "Non-Vented Pressure",
-              "Acoustic",
-              "GNSS-R",
-              "GNSS Buoy",
-              "Ultrasonic"
+            "anyOf": [
+              {
+                "enum": [
+                  "Microwave radar",
+                  "Radar",
+                  "Vented pressure",
+                  "Non-Vented Pressure",
+                  "Acoustic",
+                  "GNSS-R",
+                  "GNSS Buoy",
+                  "Ultrasonic"
+                ]
+              },
+              { "type": "string" }
             ]
           },
           "instrument_variable:make_model": {
             "type": "string",
             "title": "Instrument make/model",
             "description": "The make and model of the instrument.",
-            "enum": [
-              "ToughSonic 50",
-              "YSI Nile 502",
-              "Campbell Scientific LevelVUE B10",
-              "VEGA VEGAPULS C22",
-              "DAA H350XL",
-              "Other"
+            "anyOf": [
+              {
+                "enum": [
+                  "ToughSonic 50",
+                  "YSI Nile 502",
+                  "Campbell Scientific LevelVUE B10",
+                  "VEGA VEGAPULS C22",
+                  "DAA H350XL",
+                  "Other"
+                ]
+              },
+              { "type": "string" }
             ]
           },
           "sensor-serial-number": {
@@ -546,35 +573,50 @@ BEGIN
           "sample-interval-min": {
             "type": "string",
             "title": "Sample interval (min)",
-            "enum": [
-              "1 min",
-              "6 min",
-              "15 min",
-              "60 min",
-              "Other"
+            "anyOf": [
+              {
+                "enum": [
+                  "1 min",
+                  "6 min",
+                  "15 min",
+                  "60 min",
+                  "Other"
+                ]
+              },
+              { "type": "string" }
             ]
           },
           "sample-average-window-sec": {
             "type": "string",
             "title": "Sample average window (sec)",
-            "enum": [
-              "0 sec",
-              "60 sec",
-              "181 sec",
-              "360 sec",
-              "Other"
+            "anyOf": [
+              {
+                "enum": [
+                  "0 sec",
+                  "60 sec",
+                  "181 sec",
+                  "360 sec",
+                  "Other"
+                ]
+              },
+              { "type": "string" }
             ]
           },
           "mounting-structure": {
             "type": "string",
             "title": "Mounting structure",
-            "enum": [
-              "Bridge",
-              "Seawall",
-              "Dock",
-              "Bedrock",
-              "Anchor",
-              "Other"
+            "anyOf": [
+              {
+                "enum": [
+                  "Bridge",
+                  "Seawall",
+                  "Dock",
+                  "Bedrock",
+                  "Anchor",
+                  "Other"
+                ]
+              },
+              { "type": "string" }
             ]
           },
           "geophysical_variable:accuracy": {
@@ -680,11 +722,16 @@ BEGIN
                 "sensor-elevation-ellipsoidal-refsys": {
                   "type": "string",
                   "title": "Reference system used for ellipsoidal elevation",
-                  "enum": [
-                    "NAD83",
-                    "WGS84",
-                    "ITRF",
-                    "Other"
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "NAD83",
+                        "WGS84",
+                        "ITRF",
+                        "Other"
+                      ]
+                    },
+                    { "type": "string" }
                   ]
                 },
                 "sensor-elevation-ellipsoidal-epoch": {
@@ -707,10 +754,15 @@ BEGIN
                 "sensor-elevation-dynamic-refsys": {
                   "type": "string",
                   "title": "Reference system used for dynamic elevation",
-                  "enum": [
-                    "IGLD85",
-                    "IGLD2020",
-                    "Other"
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "IGLD85",
+                        "IGLD2020",
+                        "Other"
+                      ]
+                    },
+                    { "type": "string" }
                   ]
                 },
                 "sensor-elevation-dynamic-epoch": {
@@ -747,9 +799,14 @@ BEGIN
             "type": "string",
             "title": "Bench mark NGS PID",
             "description": "National Geodetic Survey (NGS) Permanent Identifier (PID)",
-            "enum": [
-              "Other (enter PID)",
-              "Not available - this opens up the VM# field"
+            "anyOf": [
+              {
+                "enum": [
+                  "Other (enter PID)",
+                  "Not available - this opens up the VM# field"
+                ]
+              },
+              { "type": "string" }
             ]
           },
           "marker-co-ops-vm": {
@@ -1819,14 +1876,6 @@ BEGIN
                     "descriptionPresentation": "tooltip",
                     "smallLabel": true
                   }
-                },
-                {
-                  "prop": "surveys[].movement-since-last-survey",
-                  "type": "number",
-                  "settings": {
-                    "descriptionPresentation": "tooltip",
-                    "smallLabel": true
-                  }
                 }
               ]
             },
@@ -1951,8 +2000,7 @@ BEGIN
           "type": "boolean"
         },
         {
-          "prop": "additional-colocation-information",
-          "multiple": true
+          "prop": "additional-colocation-information"
         }
       ]
     },
@@ -2295,7 +2343,7 @@ SELECT
       {"prop": "igld"},
       {"prop": "lwd"},
       {"prop": "is-colocation"},
-      {"prop": "additional-colocation-information[]"},
+      {"prop": "additional-colocation-information"},
       {"prop": "benchmarks-photo", "type": "custom:file_upload"},
       {"prop": "underwater-components", "type": "custom:file_upload"},
       {"prop": "vicinity", "type": "custom:file_upload"},
