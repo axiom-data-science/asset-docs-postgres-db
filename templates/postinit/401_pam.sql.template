@@ -939,7 +939,7 @@ BEGIN
               },
               "fields":[
                 {"prop":"history[].name"},
-                {"prop":"history[].date"},
+                {"prop":"history[].date", "type": "date"},
                 {"prop":"history[].processing_step"}
               ]
             },
@@ -1046,7 +1046,7 @@ BEGIN
           "type": "objectWrapper",
           "label": "",
           "layout": "grid2",
-          "fields": [{ "prop": "preDeploymentCalibrationDate" }, { "prop": "postDeploymentCalibrationDate" }]
+          "fields": [{ "prop": "preDeploymentCalibrationDate","type": "date" }, { "prop": "postDeploymentCalibrationDate", "type": "date" }]
         },
         { "prop": "calibrationDescription", "type": "long_text" },
         { "prop": "sourceURI" },
