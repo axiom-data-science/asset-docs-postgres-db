@@ -738,7 +738,11 @@ BEGIN
     "deploymentDescription": { "type": "string", "title": "Deployment Description", "description": "Description of the data and its purpose" },
     "deploymentId": { "type": ["string","number"], "title": "Deployment ID", "description": "Deployment identifier at a site with multiple deployments" },
     "alternateDeploymentName": { "type": "string", "title": "Alternate Deployment Name", "description": "Alternate deployment label" },
-    "instrument": { "type": "string", "title": "Instrument", "description": "Passive acoustic recorder used to collect data", "minLength": 1 },
+    "instrument": { 
+      "type": "string", 
+      "title": "Instrument", 
+      "description": "Passive acoustic recorder used to collect data", "minLength": 1 
+    },
     "instrumentId": { "type": ["string","number"], "title": "Instrument ID", "description": "Unique instrument identifier" },
     "sensitivityFlatValue": { "type": "number", "title": "Sensitivity Flat Value", "description": "Frequency-independent calibration sensitivity value" },
     "preDeploymentCalibrationDate": { 
@@ -1236,10 +1240,10 @@ INSERT INTO ${ADDB_SCHEMA}.object_type (
     'One deployment event including recordings and analyses',
     '{
       "field_mappings": {
-        "label": "dataCollectionName"
+        "label": "deploymentTitle"
       },
       "required_fields_on_save": [
-        "dataCollectionName"
+        "deploymentTitle"
       ],
       "expected_child_types": []
     }'::jsonb
