@@ -1320,17 +1320,17 @@ VALUES
             "deploymentId": "mock-deployment-01",
             "instrument": "Example hydrophone",
             "instrumentId": "mock-hydrophone-01",
-            "sensitivityFlatValue": -165,
             "calibrationState": "Factory Calibrated",
             "sourceURI": "https://example.org/mock/pam/audio/",
             "deploymentTime": "2024-06-01T12:00:00Z",
             "recoveryTime": "2024-06-15T12:00:00Z",
-            "audioStartTime": "2024-06-01T12:00:00Z",
-            "audioEndTime": "2024-06-15T12:00:00Z",
             "recordings": [
                 {
+                    "audioStartTime": "2024-06-01T12:00:00Z",
+                    "audioEndTime": "2024-06-15T12:00:00Z",
                     "channels": [
                         {
+                            "sensitivityFlatValue": -165,
                             "startTime": "2024-06-01T12:00:00Z",
                             "endTime": "2024-06-15T12:00:00Z",
                             "sampleRates": [
@@ -1353,21 +1353,17 @@ VALUES
                     ]
                 }
             ],
-            "analyses": [
+            "qualityAssessmentDescription": "Example quality assessment.",
+            "qualityEntries": [
                 {
                     "qualityAnalyst": "ADDB Mock Data",
-                    "qualityAssessmentDescription": "Example quality assessment.",
-                    "qualityEntries": [
-                        {
-                            "startTime": "2024-06-01T12:00:00Z",
-                            "endTime": "2024-06-15T12:00:00Z",
-                            "minFrequency": 20,
-                            "maxFrequency": 20000,
-                            "qualityLevel": "good",
-                            "channelNumbers": [1],
-                            "comments": "Example quality entry."
-                        }
-                    ]
+                    "startTime": "2024-06-01T12:00:00Z",
+                    "endTime": "2024-06-15T12:00:00Z",
+                    "minFrequency": 20,
+                    "maxFrequency": 20000,
+                    "qualityLevel": "good",
+                    "channelNumbers": [1],
+                    "comments": "Example quality entry."
                 }
             ]
         }'::jsonb,

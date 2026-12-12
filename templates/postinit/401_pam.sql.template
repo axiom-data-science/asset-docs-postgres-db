@@ -741,10 +741,23 @@ BEGIN
     "instrument": { 
       "type": "string", 
       "title": "Instrument", 
-      "description": "Passive acoustic recorder used to collect data", "minLength": 1 
+      "description": "Passive acoustic recorder used to collect data", 
+      "minLength": 1,
+      "anyOf": [
+        {
+          "enum": [
+            "Soundtrap",
+            "ICLISTEN",
+            "RESEA",
+            "NRS",
+            "Other"
+          ]
+        },
+        { "type": "string" }
+      ]
     },
     "instrumentId": { "type": ["string","number"], "title": "Instrument ID", "description": "Unique instrument identifier" },
-    "sensitivityFlatValue": { "type": "number", "title": "Sensitivity Flat Value", "description": "Frequency-independent calibration sensitivity value" },
+    
     "preDeploymentCalibrationDate": { 
       "type": "string", 
       "anyOf": [
@@ -774,8 +787,6 @@ BEGIN
     "otherURI": { "type": "string", "format": "uri", "title": "Other Data URI" },
     "deploymentTime": { "type": "string", "format": "date-time", "title": "Deployment Time" },
     "recoveryTime": { "type": "string", "format": "date-time", "title": "Recovery Time" },
-    "audioStartTime": { "type": "string", "format": "date-time", "title": "Audio Start Time" },
-    "audioEndTime": { "type": "string", "format": "date-time", "title": "Audio End Time" },
     "comments": { "type": "string", "title": "Comments", "description": "Additional information useful to future data users" },
     "recordings": {
       "type": "array",
@@ -783,6 +794,16 @@ BEGIN
       "items": {
         "type": "object",
         "properties": {
+          "audioStartTime": { 
+            "type": "string", 
+            "format": "date-time", 
+            "title": "Audio Start Time" 
+          },
+          "audioEndTime": { 
+            "type": "string",
+            "format": "date-time", 
+            "title": "Audio End Time" 
+          },
           "channels": {
             "type": "array",
             "title": "Channels",
@@ -791,6 +812,21 @@ BEGIN
               "properties": {
                 "startTime": { "type": "string", "format": "date-time", "title": "Start Time", "description": "Start time for this channel''s audio data" },
                 "endTime": { "type": "string", "format": "date-time", "title": "End Time", "description": "End time for this channel''s audio data" },
+                "sensitivityFlatValue": { 
+                  "type": "number", 
+                  "title": "Sensitivity Flat Value", 
+                  "description": "Frequency-independent calibration sensitivity value" 
+                },
+                "subsetX": {
+                  "type": "number",
+                  "title": "Subset X",
+                  "description": "X parameter used when generating subset products"
+                },
+                "subsetY": {
+                  "type": "number",
+                  "title": "Subset Y",
+                  "description": "Y parameter used when generating subset products"
+                },
                 "sampleRates": {
                   "type": "array",
                   "title": "Sample Rate Intervals",
@@ -818,7 +854,8 @@ BEGIN
                     "required": ["duration", "interval"]
                   }
                 }
-              }
+              },
+              "required": ["sensitivityFlatValue"]
             }
           }
         },
@@ -847,7 +884,7 @@ BEGIN
     }
 
   },
-  "required": ["averageFileLengthMinutes", "deploymentTitle", "instrument", "sourceURI", "calibrationState", "sensitivityFlatValue"]
+  "required": ["averageFileLengthMinutes", "deploymentTitle", "instrument", "sourceURI", "calibrationState"]
 }
 '::jsonb;
 END;
@@ -1023,14 +1060,30 @@ BEGIN
       "label": "Overview",
       "description": "Dataset identity and deployment details",
       "fields": [
-        { "prop": "dataCollectionName" },
+        {
+          "id":"deployment_overview_wrapper",
+          "type": "objectWrapper",
+          "label": "",
+          "layout":"grid2",
+          "fields":[
+            { "prop": "deploymentTitle" },
+            { "prop": "deploymentId" },
+            { "prop": "alternateDeploymentName" },
+            { "prop": "dataCollectionName" }
+          ]
+        },
         { "prop": "averageFileLengthMinutes" },
-        { "prop": "deploymentTitle" },
         { "prop": "deploymentDescription", "type": "long_text" },
-        { "prop": "deploymentId" },
-        { "prop": "alternateDeploymentName" },
-        { "prop": "instrument" },
-        { "prop": "instrumentId" }
+        {
+          "id": "instrument_wrapper",
+          "type": "objectWrapper",
+          "label": "Instrument",
+          "layout": "grid2",
+          "fields": [
+            { "prop": "instrument", "label": "Recording instrument", "type": "selectOrText" },
+            { "prop": "instrumentId" }
+          ]
+        }
       ]
     },
     {
@@ -1043,7 +1096,7 @@ BEGIN
           "type": "objectWrapper",
           "label": "",
           "layout": "grid2",
-          "fields": [{ "prop": "sensitivityFlatValue" }, { "prop": "calibrationState" }]
+          "fields": [{ "prop": "calibrationState" }]
         },
         {
           "id": "calibration_dates_wrapper",
@@ -1071,13 +1124,7 @@ BEGIN
           "layout": "grid2",
           "fields": [{ "prop": "deploymentTime" }, { "prop": "recoveryTime" }]
         },
-        {
-          "id": "audio_times_wrapper",
-          "type": "objectWrapper",
-          "label": "",
-          "layout": "grid2",
-          "fields": [{ "prop": "audioStartTime" }, { "prop": "audioEndTime" }]
-        },
+
         { "prop": "comments", "type": "long_text" }
       ]
     },
@@ -1092,17 +1139,56 @@ BEGIN
           "multiple": true,
           "fields": [
             {
+              "id": "audio_times_wrapper",
+              "type": "objectWrapper",
+              "label": "",
+              "layout": "grid2",
+              "fields": [
+                { "prop": "recordings[].audioStartTime" }, 
+                { "prop": "recordings[].audioEndTime" }
+              ]
+            },
+            {
               "prop": "recordings[].channels",
               "type": "object",
               "multiple": true,
               "fields": [
+                {
+                  "id": "settings_wrapper",
+                  "type": "objectWrapper",
+                  "label": "Settings",
+                  "layout": "grid3",
+                  "fields": [
+                    { 
+                      "prop": "recordings[].channels[].sensitivityFlatValue",
+                      "settings": {
+                        "descriptionPresentation": "tooltip"
+                      }
+                    },
+                    {
+                      "prop": "subsetX",
+                      "settings": {
+                        "descriptionPresentation": "tooltip"
+                      }
+                    },
+                    {
+                      "prop": "subsetY",
+                      "settings": {
+                        "descriptionPresentation": "tooltip"
+                      }
+                    }
+                  ]
+                },
                 {
                   "id": "recording_channel_times_wrapper",
                   "type": "objectWrapper",
                   "label": "",
                   "layout": "grid2",
                   "settings": { "className": "p-0 bg-transparent" },
-                  "fields": [{ "prop": "recordings[].channels[].startTime" }, { "prop": "recordings[].channels[].endTime" }]
+                  "fields": [
+                    { "prop": "recordings[].channels[].startTime" }, 
+                    { "prop": "recordings[].channels[].endTime" }
+                  ]
                 },
                 {
                   "prop": "recordings[].channels[].sampleRates",
@@ -1125,7 +1211,12 @@ BEGIN
                     { "prop": "recordings[].channels[].dutyCycles[].startTime" },
                     { "prop": "recordings[].channels[].dutyCycles[].endTime" },
                     { "prop": "recordings[].channels[].dutyCycles[].duration" },
-                    { "prop": "recordings[].channels[].dutyCycles[].interval" }
+                    { 
+                    "prop": "recordings[].channels[].dutyCycles[].interval",
+                      "settings": {
+                        "descriptionPresentation": "tooltip"
+                      }
+                    }
                   ]
                 }
               ]
