@@ -1,6 +1,6 @@
 DROP VIEW IF EXISTS ${ADDB_SCHEMA}.document_acdd_vw CASCADE;
 
-CREATE VIEW ${ADDB_SCHEMA}.document_acdd_vw AS (
+CREATE VIEW ${ADDB_SCHEMA}.document_acdd_vw WITH (security_barrier, security_invoker = true) AS (
     SELECT
         COALESCE( d.data->>'Conventions', NULL ) as "Conventions",
         COALESCE( d.data->>'featureType', NULL ) as "featureType",
@@ -21,7 +21,7 @@ CREATE VIEW ${ADDB_SCHEMA}.document_acdd_vw AS (
 
 DROP VIEW IF EXISTS ${ADDB_SCHEMA}.document_acdd_verbose_vw CASCADE;
 
-CREATE VIEW ${ADDB_SCHEMA}.document_acdd_verbose_vw AS
+CREATE VIEW ${ADDB_SCHEMA}.document_acdd_verbose_vw  WITH (security_barrier, security_invoker = true) AS
 WITH schemas AS (
     SELECT
         ${ADDB_SCHEMA}.modl_object_schema_json_schema() AS dataset_schema,
