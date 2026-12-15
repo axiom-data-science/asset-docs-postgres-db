@@ -780,7 +780,7 @@ BEGIN
       "enum": ["Factory Calibrated", "Calibrated Pre-Deployment", "Calibrated Post-Deployment", "Calibrated Pre & Post Deployment", "Not calibrated / not applicable"]
     },
     "calibrationDescription": { "type": "string", "title": "Calibration Description" },
-    "sourceURI": { "type": "string", "format": "uri", "title": "Source URI", "description": "URI containing the audio files for this dataset" },
+    "sourceURI": { "type": "string", "title": "Source URI", "description": "URI containing the audio files for this dataset" },
     "calibrationDocumentsURI": { "type": "string", "format": "uri", "title": "Calibration Documents URI" },
     "documentsURI": { "type": "string", "format": "uri", "title": "Documents URI" },
     "temperatureURI": { "type": "string", "format": "uri", "title": "Temperature Data URI" },
