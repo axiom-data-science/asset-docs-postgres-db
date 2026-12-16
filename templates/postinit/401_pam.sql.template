@@ -1039,7 +1039,53 @@ BEGIN
         
       ]
     },
-    { "prop": "locationDetail" },
+    {
+      "prop": "locationDetail",
+      "fields": [
+        {
+          "id": "Stationary Marine Location",
+          "layout": "vertical",
+          "fields": [
+            {  "prop": "locationDetail.seaArea"},
+            {"prop": "locationDetail.deploymentLocation", "layout": "horizontal"},
+            {"prop": "locationDetail.recoveryLocation", "layout": "horizontal"}
+          ]
+        },
+        {
+          "id": "Stationary Terrestrial Location",
+          "layout": "vertical",
+          "fields": [
+            { "prop": "locationDetail.type" },
+            {
+              "id": "terrestrial-details",
+              "type": "objectWrapper",
+              "tabs": [
+                {
+                  "id": "coordinates",
+                  "label": "Coordinates",
+                  "layout": "horizontal",
+                  "fields": [
+                    { "prop": "locationDetail.latitude", "label": "Latitude (degrees)", "required": true },
+                    { "prop": "locationDetail.longitude", "label": "Longitude (degrees)" }
+                  ]
+                },
+                {
+                  "id": "elevation",
+                  "label": "Elevation",
+                  "layout": "horizontal",
+                  "fields": [
+                    { "prop": "locationDetail.surfaceElevation" },
+                    { "prop": "locationDetail.instrumentElevation" }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        { "id": "Mobile Marine Location", "layout": "grid2" },
+        { "id": "Multipoint Stationary Marine Location", "layout": "vertical" }
+      ]
+    },
     {"prop": "platform_vocabulary", "type":"constant"}
   ]
 }
