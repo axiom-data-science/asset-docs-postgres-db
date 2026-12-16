@@ -399,25 +399,30 @@ BEGIN
     -- If we've reached this point then we plan to either insert or update a
     -- record. In which case, we should emit a Postgres NOTIFY event for any
     -- potential listeners.
-    PERFORM pg_notify(
-        CAST('asset_doc_insert_or_update' AS text),
-        (
-            ( row_to_json(NEW)::jsonb )
-            ||
-            jsonb_build_object(
-                -- capture trigger values (if needed)
-                'TG_OP', TG_OP,
-                'TG_NAME', TG_NAME,
-                -- capture related object type + schema
-                'object_type_slug', current_object_type_record.slug,
-                'object_type_category', current_object_type_record.category,
-                'object_type_data', current_object_type_record.data,
-                'object_schema_uuid', default_schema_record.uuid,
-                'object_schema_slug', default_schema_record.slug,
-                'object_schema_version', default_schema_record.version
-            )
-        )::text
-    );
+    BEGIN
+        PERFORM pg_notify(
+            CAST('asset_doc_insert_or_update' AS text),
+            (
+                ( row_to_json(NEW)::jsonb )
+                ||
+                jsonb_build_object(
+                    -- capture trigger values (if needed)
+                    'TG_OP', TG_OP,
+                    'TG_NAME', TG_NAME,
+                    -- capture related object type + schema
+                    'object_type_slug', current_object_type_record.slug,
+                    'object_type_category', current_object_type_record.category,
+                    'object_type_data', current_object_type_record.data,
+                    'object_schema_uuid', default_schema_record.uuid,
+                    'object_schema_slug', default_schema_record.slug,
+                    'object_schema_version', default_schema_record.version
+                )
+            )::text
+        );
+    EXCEPTION WHEN OTHERS THEN
+        RAISE NOTICE 'pg_notify exception during asset_doc_insert_update_trigger';
+    END;
+
 
     RETURN NEW;
 END;
